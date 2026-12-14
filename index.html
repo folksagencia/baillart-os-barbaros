@@ -31,6 +31,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 <link rel="preload" as="image" href="img/marca-barbaros.png" fetchpriority="high">
 <link rel="preload" as="image" href="img/marca-ba-branco.png" fetchpriority="high">
+<link rel="preload" as="image" href="img/rostos.png" fetchpriority="high">
 <link rel="preload" as="image" href="img/bg-listras.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="img/capa-stories.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,39 +83,36 @@ a{color:inherit}
 .todo{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font:800 11px/1 var(--text);letter-spacing:.4px;text-transform:uppercase;color:#fff;background:#d9480f;padding:6px 10px;border-radius:99px}
 .todo::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
 
-/* ---------- abertura: o palco no escuro, a luz acende sobre o disco, a agulha desce e a cortina de luz se fecha ---------- */
+/* ---------- abertura: os quatro artistas desenhados à mão, as rosas da arte florescem e a cortina sobe ---------- */
 .intro{position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer;background:#1e1a1b url(img/bg-listras.jpg) center/cover;
-  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(46px,calc(env(safe-area-inset-top) + 34px)) 20px max(46px,calc(env(safe-area-inset-bottom) + 34px));
-  clip-path:circle(150% at 50% 50%);transition:clip-path .8s cubic-bezier(.7,0,.3,1)}
-.intro.out{clip-path:circle(0 at 50% 50%)}
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(44px,calc(env(safe-area-inset-top) + 34px)) 20px max(44px,calc(env(safe-area-inset-bottom) + 34px));
+  transition:transform .95s cubic-bezier(.7,0,.25,1);box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.intro.out{transform:translateY(-104%)}
 .intro.gone{display:none}
 .intro::before,.intro::after{content:"";position:absolute;left:0;right:0;height:clamp(22px,3.4vh,34px);background:url(img/ticks-laranja.png) 0 0/auto 100% repeat-x;z-index:3}
 .intro::before{top:0}.intro::after{bottom:0;transform:scaleY(-1)}
-.i-ba{position:relative;z-index:2;height:clamp(54px,9vh,92px);width:auto;opacity:.12;transition:opacity .35s,transform .45s var(--ease);transform:translateY(-8px)}
+.i-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 45% at 50% 50%,rgba(255,107,10,.22),transparent 70%);opacity:0;transition:opacity 1.2s}
+.intro.s1 .i-glow{opacity:1}
+.i-ba{position:relative;z-index:2;height:clamp(50px,8vh,84px);width:auto;opacity:0;transform:translateY(-10px);transition:opacity .35s,transform .45s var(--ease)}
 .intro.s1 .i-ba{opacity:1;transform:none}
-.i-mid{position:relative;z-index:2;display:grid;justify-items:center;gap:clamp(12px,2.4vh,22px)}
-.deck{position:relative;width:min(58vw,40vh,320px);aspect-ratio:1}
-.i-rec{position:absolute;inset:0;border-radius:50%;filter:drop-shadow(0 18px 24px rgba(0,0,0,.6))}
-.i-spin{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#191213 0 1.8px,#2a2224 2.3px 3.4px);box-shadow:inset 0 0 0 4px #0e0a0b}
-.i-spin::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.18) 12%,transparent 18% 55%,rgba(255,255,255,.12) 60%,transparent 66%)}
-.intro.s2 .i-spin{animation:spin 1.3s linear infinite}
-.intro.s3 .i-spin{animation-duration:.55s}
-.i-label{position:relative;z-index:1;width:38%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;align-content:center;gap:5px;background:var(--grain),var(--y)}
-.i-label img{width:84%}.i-label i{width:8px;height:8px;border-radius:50%;background:#1b1416}
-.arm{position:absolute;z-index:3;right:-17%;top:-15%;width:32%;transform-origin:72% 12%;transform:rotate(-38deg);transition:transform .45s cubic-bezier(.5,0,.3,1.3)}
-.intro.s2 .arm{transform:rotate(6deg)}
-.notes{position:absolute;left:50%;top:50%;pointer-events:none}
-.notes b{position:absolute;font:clamp(22px,3.4vh,32px)/1 serif;color:var(--c);opacity:0;text-shadow:0 2px 6px rgba(0,0,0,.25)}
-.intro.s3 .notes b{animation:note 1.6s ease-out var(--d) infinite}
-@keyframes note{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),-24vh) rotate(var(--r)) scale(1.2)}}
-.i-top{font:clamp(12px,1.8vh,15px)/1 var(--type);letter-spacing:5px;color:#f1dfbd;opacity:0;transition:opacity .4s}
-.intro.s2 .i-top{opacity:.85}
+.i-mid{position:relative;z-index:2;display:grid;justify-items:center;gap:clamp(10px,2vh,18px);width:100%}
+.i-top{font:clamp(12px,1.8vh,15px)/1 var(--type);letter-spacing:5px;color:#f1dfbd}
 .i-top span{display:inline-block;white-space:nowrap;padding-right:4px;border-right:2px solid var(--o);clip-path:inset(0 100% 0 0)}
-.intro.s2 .i-top span{animation:typing .8s .1s steps(18) forwards,caret .7s step-end infinite}
+.intro.s1 .i-top span{animation:typing .8s .1s steps(18) forwards,caret .7s step-end infinite}
 @keyframes typing{to{clip-path:inset(0 -6px 0 0)}}
 @keyframes caret{50%{border-color:transparent}}
-.i-logo{position:relative;z-index:2;width:min(70vw,48vh,440px);opacity:.15;transition:opacity .35s .1s,transform .5s .1s var(--ease);transform:translateY(10px)}
-.intro.s1 .i-logo{opacity:1;transform:none}
+.i-faces{position:relative;width:min(94vw,calc(44vh * 1.72),660px);aspect-ratio:900/523}
+.i-faces i{position:absolute;inset:0;background:var(--o);-webkit-mask:url(img/rostos.png) center/contain no-repeat;mask:url(img/rostos.png) center/contain no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path 1.25s cubic-bezier(.45,.05,.35,1)}
+.i-faces i.sh{background:var(--b);transform:translate(6px,4px);opacity:.8;transition-delay:.15s}
+.intro.s1 .i-faces i{clip-path:inset(0 0 0 0)}
+.i-logo{position:relative;z-index:2;width:min(72vw,46vh,440px);opacity:0;transform:translateY(18px) scale(.85);transition:opacity .4s,transform .6s cubic-bezier(.3,1.5,.5,1)}
+.intro.s2 .i-logo{opacity:1;transform:none}
+.i-deco{position:absolute;z-index:1;pointer-events:none;opacity:0;transform:scale(.6) rotate(var(--r,0deg));transition:opacity .6s var(--d,0s),transform .9s cubic-bezier(.3,1.4,.5,1) var(--d,0s)}
+.intro.s1 .i-deco{opacity:.95;transform:rotate(var(--r,0deg))}
+.i-deco.a{width:min(30vw,22vh,200px);left:-2%;top:9%;--r:-8deg;--d:.15s}
+.i-deco.b{width:min(28vw,20vh,180px);right:2%;top:10%;--r:6deg;--d:.3s}
+.i-deco.c{width:min(34vw,24vh,230px);left:-1%;bottom:8%;--r:4deg;--d:.45s}
+.i-deco.d{width:min(28vw,22vh,190px);right:-2%;bottom:7%;--r:-6deg;--d:.6s}
 .i-hint{position:absolute;z-index:4;right:16px;top:calc(clamp(22px,3.4vh,34px) + 10px);text-align:right;font:11px var(--type);letter-spacing:2px;color:#f1dfbd;opacity:.6}
 @media (orientation:landscape) and (min-width:700px){.intro{padding-top:max(48px,5vh);padding-bottom:max(48px,5vh)}}
 
@@ -284,9 +282,9 @@ mark{background:var(--y);color:var(--ink);border-radius:3px;padding:0 2px;font-w
 
 /* ---------- virada do disco ---------- */
 .flipzone{perspective:1200px;margin-top:10px}
-.lp{position:relative;width:min(72vw,300px);aspect-ratio:1;transform-style:preserve-3d;transition:transform 1.1s var(--ease);will-change:transform;border:0;background:none;padding:0}
+.lp{position:relative;width:min(72vw,300px);aspect-ratio:1;transform-style:preserve-3d;will-change:transform;border:0;background:none;padding:0}
 .lp .face{position:absolute;inset:0;border-radius:50%;-webkit-backface-visibility:hidden;backface-visibility:hidden;
-  background:repeating-radial-gradient(circle,#1a1314 0 2px,#262022 2.6px 3.6px);box-shadow:0 22px 40px -12px rgba(0,0,0,.8),inset 0 0 0 3px #0e0a0b;display:grid;place-items:center;overflow:hidden}
+  background:repeating-radial-gradient(circle,#1a1314 0 2px,#262022 2.6px 3.6px);box-shadow:0 calc(22px * var(--sh,1)) calc(40px * var(--sh,1)) -12px rgba(0,0,0,.8),inset 0 0 0 3px #0e0a0b;display:grid;place-items:center;overflow:hidden}
 .lp .face::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.14) 12%,transparent 18% 55%,rgba(255,255,255,.1) 60%,transparent 66%)}
 .lp .face.bk{transform:rotateY(180deg)}
 .lp .label{position:relative;z-index:1;width:40%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;align-content:center;gap:4px;background:var(--grain),var(--y);color:var(--ink);text-align:center}
@@ -296,7 +294,8 @@ mark{background:var(--y);color:var(--ink);border-radius:3px;padding:0 2px;font-w
 .lp .label i{width:9px;height:9px;border-radius:50%;background:#1b1416}
 .lp .disc{position:absolute;inset:0;border-radius:50%;animation:spin 5s linear infinite;animation-play-state:paused;display:grid;place-items:center}
 #intervalo.on .lp .disc{animation-play-state:running}
-.flip-cap{margin-top:26px;font:clamp(17px,4.4vw,22px)/1.35 var(--type);color:var(--paper);text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.flip-cap.fade{opacity:0;transform:translateY(6px)}
+.flip-cap{transition:opacity .28s,transform .28s;margin-top:26px;font:clamp(17px,4.4vw,22px)/1.35 var(--type);color:var(--paper);text-shadow:0 2px 6px rgba(0,0,0,.6)}
 .flip-btn{margin-top:18px}
 
 /* ---------- ficha técnica ---------- */
@@ -384,14 +383,15 @@ mark{background:var(--y);color:var(--ink);border-radius:3px;padding:0 2px;font-w
 <body class="pre">
 
 <div class="intro" id="intro" role="button" tabindex="0" aria-label="Pular a abertura">
+  <div class="i-glow" aria-hidden="true"></div>
+  <img class="i-deco a" src="img/deco-rosa-azul.png" alt="" aria-hidden="true">
+  <img class="i-deco b" src="img/deco-pauta.png" alt="" aria-hidden="true">
+  <img class="i-deco c" src="img/deco-rosa-rosa.png" alt="" aria-hidden="true">
+  <img class="i-deco d" src="img/deco-rosa-amarela.png" alt="" aria-hidden="true">
   <img class="i-ba" src="img/marca-ba-branco.png" alt="" width="153" height="247" aria-hidden="true">
   <div class="i-mid" aria-hidden="true">
-    <div class="deck">
-      <div class="i-rec"><div class="i-spin"><span class="i-label"><img src="img/marca-barbaros.png" alt="" width="615" height="195"><i></i></span></div></div>
-      <svg class="arm" viewBox="0 0 100 220" fill="none"><circle cx="72" cy="26" r="20" fill="#2b2224" stroke="#c08a3e" stroke-width="4"/><circle cx="72" cy="26" r="7" fill="#c08a3e"/><path d="M72 30 L64 150 L38 196" stroke="#d9c39a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="22" y="188" width="30" height="20" rx="4" transform="rotate(-30 37 198)" fill="#c08a3e"/></svg>
-      <div class="notes"><b style="--c:#ffc20e;--d:0s;--x:-120px;--r:-20deg">♪</b><b style="--c:#0a93d8;--d:.3s;--x:110px;--r:25deg">♫</b><b style="--c:#ef4f9a;--d:.6s;--x:-60px;--r:10deg">♪</b><b style="--c:#ff6b0a;--d:.9s;--x:140px;--r:-15deg">♬</b><b style="--c:#0b7f66;--d:1.2s;--x:-150px;--r:30deg">♫</b></div>
-    </div>
     <p class="i-top"><span>BAILLART APRESENTA</span></p>
+    <div class="i-faces"><i class="sh"></i><i></i></div>
   </div>
   <img class="i-logo" src="img/marca-barbaros.png" alt="" width="615" height="195" aria-hidden="true">
   <p class="i-hint" aria-hidden="true">toque para pular</p>
@@ -400,8 +400,8 @@ mark{background:var(--y);color:var(--ink);border-radius:3px;padding:0 2px;font-w
 var skip=false;try{skip=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 if(skip){I.className='intro gone';go();return}
 var T=[],at=function(ms,f){T.push(setTimeout(f,ms))},add=function(c){I.classList.add(c)},ended=false;
-var finish=function(){if(ended)return;ended=true;T.forEach(clearTimeout);add('s1');add('s2');add('s3');go();add('out');setTimeout(function(){I.className='intro gone'},850)};
-add('s1');at(250,function(){add('s2')});at(800,function(){add('s3')});at(2300,finish);
+var finish=function(){if(ended)return;ended=true;T.forEach(clearTimeout);add('s1');add('s2');go();add('out');setTimeout(function(){I.className='intro gone'},1000)};
+requestAnimationFrame(function(){requestAnimationFrame(function(){add('s1')})});at(950,function(){add('s2')});at(2500,finish);
 I.addEventListener('click',finish);I.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape')finish()})})()</script>
 
 <div class="day" aria-hidden="true"></div>
@@ -645,20 +645,29 @@ $('#fitas').addEventListener('pointerdown', e => { const f = e.target.closest('.
 
 /* ---------- virar o disco ---------- */
 const lp = $('#lp'), cap = $('#flipCap');
-let manual = null, shownB = null;
-const caption = b => { if (b === shownB) return; shownB = b; cap.textContent = b ? 'Começa o Segundo Ato.' : 'Fim do Primeiro Ato.'; };
-const flipIt = () => { manual = !(shownB); lp.style.transition = ''; lp.style.transform = `rotateY(${manual ? 180 : 0}deg)`; caption(manual);
-  if (manual) { const r = lp.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 30); } };
-new IntersectionObserver(([e]) => { $('#intervalo').classList.toggle('on', e.isIntersecting); if (!e.isIntersecting) manual = null; }, { threshold: 0 }).observe($('#intervalo'));
+let shownB = null;
+const caption = b => { if (b === shownB) return; const first = shownB === null; shownB = b; const txt = b ? 'Começa o Segundo Ato.' : 'Fim do Primeiro Ato.'; if (first) { cap.textContent = txt; return; } cap.classList.add('fade'); clearTimeout(cap._t); cap._t = setTimeout(() => { cap.textContent = txt; cap.classList.remove('fade'); }, 280); };
+new IntersectionObserver(([e]) => { $('#intervalo').classList.toggle('on', e.isIntersecting); }, { threshold: 0 }).observe($('#intervalo'));
 /* o disco vira sozinho conforme a rolagem passa pela transição */
+/* o disco vira acompanhando a rolagem, com inércia: o ângulo persegue o alvo suavemente */
+let flipCur = 0, flipTgt = 0, flipRun = false;
+function flipStep() {
+  flipCur += (flipTgt - flipCur) * .085;
+  if (Math.abs(flipTgt - flipCur) < .05) flipCur = flipTgt;
+  const s = Math.sin(flipCur / 180 * Math.PI);
+  lp.style.transform = `translateY(${(-s * 14).toFixed(1)}px) rotateX(${(s * 10).toFixed(2)}deg) rotateY(${flipCur.toFixed(2)}deg) scale(${(1 + s * .06).toFixed(3)})`;
+  lp.style.setProperty('--sh', (1 - s * .55).toFixed(3));
+  caption(flipCur > 90);
+  if (flipCur !== flipTgt) requestAnimationFrame(flipStep); else flipRun = false;
+}
 function flipByScroll() {
-  if (manual !== null || reduce) return;
+  if (reduce) return;
   const r = $('#intervalo').getBoundingClientRect();
   const p = (innerHeight - r.top) / (innerHeight + r.height);
-  const k = Math.min(1, Math.max(0, (p - .38) / .24));
-  const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-  lp.style.transition = 'none'; lp.style.transform = `rotateY(${(e * 180).toFixed(1)}deg) scale(${(1 + Math.sin(e * Math.PI) * .08).toFixed(3)})`;
-  caption(e > .5);
+  const k = Math.min(1, Math.max(0, (p - .22) / .5));
+  const e = k * k * (3 - 2 * k);
+  flipTgt = e * 180;
+  if (!flipRun && flipTgt !== flipCur) { flipRun = true; requestAnimationFrame(flipStep); }
 }
 
 /* ---------- bandeirinhas do palco final ---------- */
