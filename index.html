@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Baillart | Os Bárbaros</title>
 <meta name="claude:search" content="Programa digital do espetáculo de dança Os Bárbaros, da Baillart, pensado como um disco: cada coreografia é uma faixa, com música, coreografia e elenco, e um coração para guardar as favoritas. O disco vira entre o Primeiro e o Segundo Ato. Visual rústico com papel kraft rasgado, tecido listrado e as cores da marca.">
-<meta name="description" content="Programa do espetáculo Os Bárbaros, da Baillart. Teatro RioMar Fortaleza.">
+<meta name="description" content="Programa do espetáculo Os Bárbaros, da Baillart.">
 <meta name="theme-color" content="#1b1416">
 <!-- Prévia de link (WhatsApp, Instagram, Facebook). Troque https://baillart-os-barbaros.vercel.app/ pelo endereço real na Vercel em todas as linhas abaixo -->
 <link rel="canonical" href="https://baillart-os-barbaros.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Baillart">
 <meta property="og:title" content="Baillart | Os Bárbaros">
-<meta property="og:description" content="Programa do espetáculo Os Bárbaros, da Baillart. Teatro RioMar Fortaleza.">
+<meta property="og:description" content="Programa do espetáculo Os Bárbaros, da Baillart.">
 <meta property="og:url" content="https://baillart-os-barbaros.vercel.app/">
-<meta property="og:image" content="https://baillart-os-barbaros.vercel.app/img/og-capa.jpg?v=3">
-<meta property="og:image:secure_url" content="https://baillart-os-barbaros.vercel.app/img/og-capa.jpg?v=3">
+<meta property="og:image" content="https://baillart-os-barbaros.vercel.app/img/og-capa.jpg?v=4">
+<meta property="og:image:secure_url" content="https://baillart-os-barbaros.vercel.app/img/og-capa.jpg?v=4">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,15 +23,18 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Baillart | Os Bárbaros">
-<meta name="twitter:description" content="Programa do espetáculo Os Bárbaros, da Baillart. Teatro RioMar Fortaleza.">
-<meta name="twitter:image" content="https://baillart-os-barbaros.vercel.app/img/og-capa.jpg?v=3">
+<meta name="twitter:description" content="Programa do espetáculo Os Bárbaros, da Baillart.">
+<meta name="twitter:image" content="https://baillart-os-barbaros.vercel.app/img/og-capa.jpg?v=4">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png?v=2">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 <link rel="preload" as="image" href="img/marca-barbaros.png" fetchpriority="high">
 <link rel="preload" as="image" href="img/marca-ba-branco.png" fetchpriority="high">
-<link rel="preload" as="image" href="img/rostos.png" fetchpriority="high">
+<link rel="preload" as="image" href="img/rosto-1.png" fetchpriority="high">
+<link rel="preload" as="image" href="img/rosto-2.png" fetchpriority="high">
+<link rel="preload" as="image" href="img/rosto-3.png" fetchpriority="high">
+<link rel="preload" as="image" href="img/rosto-4.png" fetchpriority="high">
 <link rel="preload" as="image" href="img/bg-listras.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="img/capa-stories.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,34 +89,29 @@ a{color:inherit}
 /* ---------- abertura: os quatro artistas desenhados à mão, as rosas da arte florescem e a cortina sobe ---------- */
 .intro{position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer;background:#1e1a1b url(img/bg-listras.jpg) center/cover;
   display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(44px,calc(env(safe-area-inset-top) + 34px)) 20px max(44px,calc(env(safe-area-inset-bottom) + 34px));
-  transition:transform .95s cubic-bezier(.7,0,.25,1);box-shadow:0 30px 60px rgba(0,0,0,.6)}
+  transition:transform 1s cubic-bezier(.76,0,.24,1);will-change:transform;contain:layout paint}
 .intro.out{transform:translateY(-104%)}
 .intro.gone{display:none}
 .intro::before,.intro::after{content:"";position:absolute;left:0;right:0;height:clamp(22px,3.4vh,34px);background:url(img/ticks-laranja.png) 0 0/auto 100% repeat-x;z-index:3}
 .intro::before{top:0}.intro::after{bottom:0;transform:scaleY(-1)}
-.i-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 45% at 50% 50%,rgba(255,107,10,.22),transparent 70%);opacity:0;transition:opacity 1.2s}
+.i-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 45% at 50% 50%,rgba(255,107,10,.22),transparent 70%);opacity:0;transition:opacity 1.4s ease;will-change:opacity}
 .intro.s1 .i-glow{opacity:1}
-.i-ba{position:relative;z-index:2;height:clamp(50px,8vh,84px);width:auto;opacity:0;transform:translateY(-10px);transition:opacity .35s,transform .45s var(--ease)}
+.i-ba{position:relative;z-index:2;height:clamp(50px,8vh,84px);width:auto;opacity:0;transform:translateY(-10px);transition:opacity .6s ease,transform .8s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
 .intro.s1 .i-ba{opacity:1;transform:none}
 .i-mid{position:relative;z-index:2;display:grid;justify-items:center;gap:clamp(10px,2vh,18px);width:100%}
-.i-top{font:clamp(12px,1.8vh,15px)/1 var(--type);letter-spacing:5px;color:#f1dfbd}
-.i-top span{display:inline-block;white-space:nowrap;padding-right:4px;border-right:2px solid var(--o);clip-path:inset(0 100% 0 0)}
-.intro.s1 .i-top span{animation:typing .8s .1s steps(18) forwards,caret .7s step-end infinite}
-@keyframes typing{to{clip-path:inset(0 -6px 0 0)}}
-@keyframes caret{50%{border-color:transparent}}
-.i-faces{position:relative;width:min(94vw,calc(44vh * 1.72),660px);aspect-ratio:900/523}
-.i-faces i{position:absolute;inset:0;background:var(--o);-webkit-mask:url(img/rostos.png) center/contain no-repeat;mask:url(img/rostos.png) center/contain no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path 1.25s cubic-bezier(.45,.05,.35,1)}
-.i-faces i.sh{background:var(--b);transform:translate(6px,4px);opacity:.8;transition-delay:.15s}
-.intro.s1 .i-faces i{clip-path:inset(0 0 0 0)}
-.i-logo{position:relative;z-index:2;width:min(72vw,46vh,440px);opacity:0;transform:translateY(18px) scale(.85);transition:opacity .4s,transform .6s cubic-bezier(.3,1.5,.5,1)}
+.i-top{font:clamp(12px,1.8vh,15px)/1 var(--type);letter-spacing:5px;color:#f1dfbd;opacity:0;transform:translateY(10px);transition:opacity .7s ease .1s,transform .9s cubic-bezier(.22,1,.36,1) .1s;will-change:opacity,transform}
+.intro.s1 .i-top{opacity:.9;transform:none}
+.i-faces{position:relative;width:min(94vw,calc(44vh * 1.72),660px);aspect-ratio:910/533}
+.i-faces img{position:absolute;top:0;height:100%;width:auto;opacity:0;transform:translateY(16px) scale(.96);transition:opacity .8s ease var(--d),transform 1.1s cubic-bezier(.22,1,.36,1) var(--d);will-change:opacity,transform}
+.intro.s1 .i-faces img{opacity:1;transform:none}
+.i-logo{position:relative;z-index:2;width:min(72vw,46vh,440px);opacity:0;transform:translateY(20px) scale(.92);transition:opacity .7s ease,transform 1s cubic-bezier(.34,1.3,.5,1);will-change:opacity,transform}
 .intro.s2 .i-logo{opacity:1;transform:none}
-.i-deco{position:absolute;z-index:1;pointer-events:none;opacity:0;transform:scale(.6) rotate(var(--r,0deg));transition:opacity .6s var(--d,0s),transform .9s cubic-bezier(.3,1.4,.5,1) var(--d,0s)}
+.i-deco{position:absolute;z-index:1;pointer-events:none;opacity:0;transform:scale(.8) rotate(var(--r,0deg));transition:opacity .9s ease var(--d,0s),transform 1.2s cubic-bezier(.22,1,.36,1) var(--d,0s);will-change:opacity,transform}
 .intro.s1 .i-deco{opacity:.95;transform:rotate(var(--r,0deg))}
 .i-deco.a{width:min(30vw,22vh,200px);left:-2%;top:9%;--r:-8deg;--d:.15s}
 .i-deco.b{width:min(28vw,20vh,180px);right:2%;top:10%;--r:6deg;--d:.3s}
 .i-deco.c{width:min(34vw,24vh,230px);left:-1%;bottom:8%;--r:4deg;--d:.45s}
 .i-deco.d{width:min(28vw,22vh,190px);right:-2%;bottom:7%;--r:-6deg;--d:.6s}
-.i-hint{position:absolute;z-index:4;right:16px;top:calc(clamp(22px,3.4vh,34px) + 10px);text-align:right;font:11px var(--type);letter-spacing:2px;color:#f1dfbd;opacity:.6}
 @media (orientation:landscape) and (min-width:700px){.intro{padding-top:max(48px,5vh);padding-bottom:max(48px,5vh)}}
 
 /* ---------- risquinhos e elementos recortados dos BGs ---------- */
@@ -391,17 +389,18 @@ mark{background:var(--y);color:var(--ink);border-radius:3px;padding:0 2px;font-w
   <img class="i-ba" src="img/marca-ba-branco.png" alt="" width="153" height="247" aria-hidden="true">
   <div class="i-mid" aria-hidden="true">
     <p class="i-top"><span>BAILLART APRESENTA</span></p>
-    <div class="i-faces"><i class="sh"></i><i></i></div>
+    <div class="i-faces"><img src="img/rosto-1.png" alt="" style="left:0;--d:.15s"><img src="img/rosto-2.png" alt="" style="left:27.03%;--d:.32s"><img src="img/rosto-3.png" alt="" style="left:49.01%;--d:.49s"><img src="img/rosto-4.png" alt="" style="left:70%;--d:.66s"></div>
   </div>
   <img class="i-logo" src="img/marca-barbaros.png" alt="" width="615" height="195" aria-hidden="true">
-  <p class="i-hint" aria-hidden="true">toque para pular</p>
 </div>
 <script>(function(){var I=document.getElementById('intro'),B=document.body,go=function(){B.classList.remove('pre');B.classList.add('go')};
 var skip=false;try{skip=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 if(skip){I.className='intro gone';go();return}
 var T=[],at=function(ms,f){T.push(setTimeout(f,ms))},add=function(c){I.classList.add(c)},ended=false;
 var finish=function(){if(ended)return;ended=true;T.forEach(clearTimeout);add('s1');add('s2');go();add('out');setTimeout(function(){I.className='intro gone'},1000)};
-requestAnimationFrame(function(){requestAnimationFrame(function(){add('s1')})});at(950,function(){add('s2')});at(2500,finish);
+var started=false,start=function(){if(started||ended)return;started=true;requestAnimationFrame(function(){requestAnimationFrame(function(){add('s1');at(1150,function(){add('s2')});at(2700,finish)})})};
+var imgs=[].slice.call(I.querySelectorAll('img')),need=imgs.length+1,ready=0,chk=function(){if(++ready>=need)start()};imgs.forEach(function(im){if(im.complete)chk();else{im.addEventListener('load',chk);im.addEventListener('error',chk)}});
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(chk,chk);setTimeout(start,900);
 I.addEventListener('click',finish);I.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape')finish()})})()</script>
 
 <div class="day" aria-hidden="true"></div>
@@ -422,7 +421,7 @@ I.addEventListener('click',finish);I.addEventListener('keydown',function(e){if(e
   <img class="deco r" data-sp=".08" style="--w:170px;--x:-30px;top:62%" src="img/deco-rosa-amarela.png" alt="" aria-hidden="true">
   <div class="wrap">
     <div class="kicker">ESPETÁCULO DE FINAL DE ANO</div>
-    <button class="poster" id="poster" type="button" aria-label="Arte do espetáculo Os Bárbaros. Toque para jogar confete"><span class="tape" aria-hidden="true"></span><img src="img/capa-stories.jpg" alt="OS BÁRBAROS – arte do espetáculo da Baillart Academia" width="1080" height="1914" fetchpriority="high"><span class="tape b" aria-hidden="true"></span><span class="tape c" aria-hidden="true"></span></button>
+    <button class="poster" id="poster" type="button" aria-label="Arte do espetáculo Os Bárbaros. Toque para jogar confete"><span class="tape" aria-hidden="true"></span><img decoding="async" src="img/capa-stories.jpg" alt="OS BÁRBAROS – arte do espetáculo da Baillart Academia" width="1080" height="1914" fetchpriority="high"><span class="tape b" aria-hidden="true"></span><span class="tape c" aria-hidden="true"></span></button>
     <p class="slip paper">Uma viagem pela história, pela arte, pela liberdade criativa e pelas emoções de quatro artistas que marcaram a cultura brasileira.<span class="where">TEATRO RIOMAR FORTALEZA</span></p>
     <a class="down" href="#ato1" aria-label="Descer para o programa"><svg class="rec" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1b1416" stroke="#f1dfbd" stroke-opacity=".4"/><circle cx="24" cy="24" r="17" fill="none" stroke="#3a3032"/><circle cx="24" cy="24" r="13.5" fill="none" stroke="#3a3032"/><circle cx="24" cy="24" r="10" fill="#ffc20e"/><path d="M30 9a16 16 0 0 1 9 9" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/></svg><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="#1b1416" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></a>
   </div>
