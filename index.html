@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Baillart | Os Bárbaros</title>
-<meta name="claude:search" content="Programa digital do espetáculo de dança Os Bárbaros, da Baillart. Um LP interativo: o Primeiro Ato é o Lado A e o Segundo Ato é o Lado B, com cada coreografia como uma faixa, busca por nome do bailarino e lista de favoritas. Visual rústico com papel kraft rasgado, tecido listrado e as cores da marca.">
+<meta name="claude:search" content="Programa digital do espetáculo de dança Os Bárbaros, da Baillart, pensado como um disco: cada coreografia é uma faixa, com música, coreografia e elenco, e um coração para guardar as favoritas. O disco vira entre o Primeiro e o Segundo Ato. Visual rústico com papel kraft rasgado, tecido listrado e as cores da marca.">
 <meta name="description" content="Programa do espetáculo Os Bárbaros, da Baillart. Teatro RioMar Fortaleza.">
 <meta name="theme-color" content="#1b1416">
 <!-- Prévia de link (WhatsApp, Instagram, Facebook). Troque https://baillart-os-barbaros.vercel.app/ pelo endereço real na Vercel em todas as linhas abaixo -->
@@ -14,8 +14,8 @@
 <meta property="og:title" content="Baillart | Os Bárbaros">
 <meta property="og:description" content="Programa do espetáculo Os Bárbaros, da Baillart. Teatro RioMar Fortaleza.">
 <meta property="og:url" content="https://baillart-os-barbaros.vercel.app/">
-<meta property="og:image" content="https://baillart-os-barbaros.vercel.app/img/og-capa.jpg?v=2">
-<meta property="og:image:secure_url" content="https://baillart-os-barbaros.vercel.app/img/og-capa.jpg?v=2">
+<meta property="og:image" content="https://baillart-os-barbaros.vercel.app/img/og-capa.jpg?v=3">
+<meta property="og:image:secure_url" content="https://baillart-os-barbaros.vercel.app/img/og-capa.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Baillart | Os Bárbaros">
 <meta name="twitter:description" content="Programa do espetáculo Os Bárbaros, da Baillart. Teatro RioMar Fortaleza.">
-<meta name="twitter:image" content="https://baillart-os-barbaros.vercel.app/img/og-capa.jpg?v=2">
+<meta name="twitter:image" content="https://baillart-os-barbaros.vercel.app/img/og-capa.jpg?v=3">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png?v=2">
@@ -36,11 +36,11 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Special+Elite&family=Nunito+Sans:ital,wght@0,400;0,700;0,800;0,900;1,400&display=swap"></noscript>
 <style>
 /* VOICE: festa de quintal com disco na vitrola; rústico, quente, inquieto
-   IDEA: o programa é um LP. Primeiro Ato é o Lado A, Segundo Ato é o Lado B; cada coreografia é uma faixa
+   IDEA: o programa é um disco; cada coreografia é uma faixa e o disco vira entre o Primeiro e o Segundo Ato
    PICTURE: papel kraft rasgado e colado com fita sobre o tecido listrado; lambe-lambe, renda, tarja de censura, fitinhas
    COLOUR and TYPE: as cores da marca (amarelo, azul, rosa, laranja, verde) e as cores de cada momento do briefing;
      Alfa Slab One (tipo de madeira de cartaz) nos títulos, Special Elite (máquina de escrever) nas músicas, Nunito Sans no texto
-   LAYOUT: ingresso, capa, busca, Lado A, virada do disco, Lado B, ficha técnica, aplausos */
+   LAYOUT: abertura, capa, Primeiro Ato, virada do disco, Segundo Ato, ficha técnica, final */
 @property --acc{syntax:'<color>';inherits:true;initial-value:#ff6b0a}
 :root{
   --night:#1b1416;--paper:#f4ead6;--paper-2:#e9d9b9;--kraft:#d9bf92;
@@ -87,18 +87,11 @@ a{color:inherit}
 .intro.gone{display:none}
 .intro::before,.intro::after{content:"";position:absolute;left:0;right:0;height:clamp(22px,3.4vh,34px);background:url(img/ticks-laranja.png) 0 0/auto 100% repeat-x;z-index:3}
 .intro::before{top:0}.intro::after{bottom:0;transform:scaleY(-1)}
-.spot{position:absolute;inset:0;pointer-events:none;opacity:0;
-  background:radial-gradient(ellipse min(70vw,62vh) min(62vh,70vw) at 50% 50%,rgba(255,255,255,.97) 0,rgba(250,248,246,.85) 22%,rgba(200,196,194,.45) 48%,rgba(120,115,115,.12) 72%,transparent 85%)}
-.intro.s1 .spot{animation:lightOn 1s steps(1,end) forwards}
-@keyframes lightOn{0%{opacity:0}12%{opacity:.75}20%{opacity:.1}30%{opacity:.9}38%{opacity:.3}50%,100%{opacity:1}}
-.cone{position:absolute;left:50%;top:-5%;width:140vmax;height:70%;margin-left:-70vmax;pointer-events:none;opacity:0;transition:opacity .8s .5s;
-  background:conic-gradient(from 180deg at 50% 0,transparent 0 168deg,rgba(255,255,255,.18) 174deg,rgba(255,255,255,.26) 180deg,rgba(255,255,255,.18) 186deg,transparent 192deg)}
-.intro.s1 .cone{opacity:1}
 .i-ba{position:relative;z-index:2;height:clamp(54px,9vh,92px);width:auto;opacity:.12;transition:opacity .5s .3s,transform .6s .3s var(--ease);transform:translateY(-8px)}
 .intro.s1 .i-ba{opacity:1;transform:none}
 .i-mid{position:relative;z-index:2;display:grid;justify-items:center;gap:clamp(12px,2.4vh,22px)}
 .deck{position:relative;width:min(58vw,40vh,320px);aspect-ratio:1}
-.i-rec{position:absolute;inset:0;border-radius:50%;filter:drop-shadow(0 22px 26px rgba(0,0,0,.5))}
+.i-rec{position:absolute;inset:0;border-radius:50%;filter:drop-shadow(0 18px 24px rgba(0,0,0,.6))}
 .i-spin{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#191213 0 1.8px,#2a2224 2.3px 3.4px);box-shadow:inset 0 0 0 4px #0e0a0b}
 .i-spin::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.18) 12%,transparent 18% 55%,rgba(255,255,255,.12) 60%,transparent 66%)}
 .intro.s2 .i-spin{animation:spin 1.3s linear infinite}
@@ -111,7 +104,7 @@ a{color:inherit}
 .notes b{position:absolute;font:clamp(22px,3.4vh,32px)/1 serif;color:var(--c);opacity:0;text-shadow:0 2px 6px rgba(0,0,0,.25)}
 .intro.s3 .notes b{animation:note 1.6s ease-out var(--d) infinite}
 @keyframes note{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),-24vh) rotate(var(--r)) scale(1.2)}}
-.i-top{font:clamp(12px,1.8vh,15px)/1 var(--type);letter-spacing:5px;color:#2b211c;opacity:0;transition:opacity .4s}
+.i-top{font:clamp(12px,1.8vh,15px)/1 var(--type);letter-spacing:5px;color:#f1dfbd;opacity:0;transition:opacity .4s}
 .intro.s2 .i-top{opacity:.85}
 .i-top span{display:inline-block;white-space:nowrap;padding-right:4px;border-right:2px solid var(--o);clip-path:inset(0 100% 0 0)}
 .intro.s2 .i-top span{animation:typing 1.1s .2s steps(18) forwards,caret .7s step-end infinite}
@@ -149,8 +142,10 @@ a{color:inherit}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .slip{max-width:520px;padding:22px 24px 24px;transform:rotate(.8deg);font:17px/1.55 var(--type);text-wrap:balance}
 .slip .where{display:block;margin-top:12px;font:13px/1.2 var(--slab);letter-spacing:3px;color:#9a2b6f}
-.down{display:grid;place-items:center;gap:6px;text-decoration:none;color:#f1dfbd;font:12px var(--type);letter-spacing:2px;opacity:.85}
-.down .rec{width:42px;height:42px;animation:spin 3s linear infinite}
+.down{position:relative;display:grid;place-items:center;width:52px;height:52px;text-decoration:none;opacity:.9}
+.down .arr{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(3px)}}
+.down .rec{width:52px;height:52px;animation:spin 3s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ---------- busca ---------- */
@@ -166,6 +161,9 @@ a{color:inherit}
 .pill{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:#fffaf0;color:var(--ink);font:800 14px var(--text);padding:8px 14px;border-radius:99px;cursor:pointer;min-height:42px}
 .pill[aria-pressed="true"]{background:var(--ink);color:var(--y)}
 .pill .ct{min-width:22px;height:22px;padding:0 6px;border-radius:99px;display:grid;place-items:center;background:var(--p);color:#fff;font-size:12px}
+.selbar{position:fixed;z-index:62;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-radius:99px;background:var(--ink);color:var(--paper);font:800 13px var(--text);box-shadow:0 8px 20px rgba(0,0,0,.4);white-space:nowrap}
+.selbar[hidden]{display:none}
+.selbar button{border:0;border-radius:99px;background:var(--y);color:var(--ink);font:800 12.5px var(--text);padding:8px 12px;cursor:pointer;min-height:34px}
 .found{font-weight:800;color:#7a1f3d;font-size:15px}
 .found:not(:empty){margin-top:14px}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:8px}
@@ -178,10 +176,8 @@ a{color:inherit}
   -webkit-mask:linear-gradient(transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(transparent,#000 6%,#000 94%,transparent)}
 .band.bg[data-img="ato1"]{background-image:url(img/bg-ato1.jpg)}
 
-.band.bg[data-img="int"]{background-image:url(img/bg-moldura.jpg);background-color:#f4f1ee}
-#intervalo{background-color:#f4f1ee;background-position:center}
-#intervalo::before{display:none}
-#intervalo .flip-cap{color:var(--ink);text-shadow:none}
+.band.bg[data-img="int"]{background-image:url(img/bg-intervalo.jpg)}
+#intervalo{background-color:#1e1416;background-position:center 60%}
 .band::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(27,20,22,.15),rgba(27,20,22,.55))}
 .band>.wrap{position:relative;z-index:1;display:grid;justify-items:center;text-align:center}
 .side{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:var(--y);color:var(--ink);font:13px/1 var(--slab);letter-spacing:1px;transform:rotate(-12deg);box-shadow:0 0 0 4px var(--ink),0 10px 20px rgba(0,0,0,.4);text-align:center}
@@ -200,7 +196,7 @@ a{color:inherit}
 .release .sign{margin-top:22px;padding-top:16px;border-top:2px dashed rgba(43,33,28,.3);font:16px var(--type);color:#7a1f3d;text-align:center}
 #ato2{background:none}
 #ato2::before{display:none}
-#ato2 .act-t{color:var(--ink);text-shadow:3px 3px 0 var(--p),6px 6px 0 rgba(239,79,154,.25)}
+#ato1 .act-t,#ato2 .act-t{margin-top:0;color:var(--ink);text-shadow:3px 3px 0 var(--p),6px 6px 0 rgba(239,79,154,.25)}
 #ato2 .release p:first-of-type::first-letter{color:#9a2b4a}
 
 /* fitinhas do segundo ato */
@@ -284,7 +280,7 @@ mark{background:var(--y);color:var(--ink);border-radius:3px;padding:0 2px;font-w
 
 /* ---------- virada do disco ---------- */
 .flipzone{perspective:1200px;margin-top:10px}
-.lp{position:relative;width:min(72vw,300px);aspect-ratio:1;transform-style:preserve-3d;transition:transform 1.1s var(--ease);will-change:transform;cursor:pointer;border:0;background:none;padding:0}
+.lp{position:relative;width:min(72vw,300px);aspect-ratio:1;transform-style:preserve-3d;transition:transform 1.1s var(--ease);will-change:transform;border:0;background:none;padding:0}
 .lp .face{position:absolute;inset:0;border-radius:50%;-webkit-backface-visibility:hidden;backface-visibility:hidden;
   background:repeating-radial-gradient(circle,#1a1314 0 2px,#262022 2.6px 3.6px);box-shadow:0 22px 40px -12px rgba(0,0,0,.8),inset 0 0 0 3px #0e0a0b;display:grid;place-items:center;overflow:hidden}
 .lp .face::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.14) 12%,transparent 18% 55%,rgba(255,255,255,.1) 60%,transparent 66%)}
@@ -352,6 +348,7 @@ mark{background:var(--y);color:var(--ink);border-radius:3px;padding:0 2px;font-w
 .menu a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 15.5px var(--text);color:var(--ink);background:var(--paper);padding:9px 16px 9px 10px;border-radius:8px;min-height:44px;box-shadow:3px 3px 0 rgba(0,0,0,.5);opacity:0;transform:translateX(-30px) rotate(-3deg);transition:opacity .3s,transform .45s var(--ease);transition-delay:calc(var(--i) * 28ms)}
 .menu a i{width:14px;height:14px;border-radius:50%;background:var(--c,var(--o));box-shadow:0 0 0 2px var(--ink);flex:none}
 .menu a.here{background:var(--y)}
+.menu a em{font-style:normal}
 .open .menu{pointer-events:auto}
 .open .menu a,.open .menu .grp{opacity:1;transform:none}
 
@@ -382,8 +379,6 @@ mark{background:var(--y);color:var(--ink);border-radius:3px;padding:0 2px;font-w
 <body class="pre">
 
 <div class="intro" id="intro" role="button" tabindex="0" aria-label="Pular a abertura">
-  <div class="cone" aria-hidden="true"></div>
-  <div class="spot" aria-hidden="true"></div>
   <img class="i-ba" src="img/marca-ba-branco.png" alt="" width="153" height="247" aria-hidden="true">
   <div class="i-mid" aria-hidden="true">
     <div class="deck">
@@ -413,7 +408,7 @@ I.addEventListener('click',finish);I.addEventListener('keydown',function(e){if(e
 <nav class="menu" id="menu" aria-label="Menu do programa" hidden></nav>
 <button class="player" id="player" type="button" aria-label="Abrir menu do programa">
   <span class="vinyl" id="vinyl" aria-hidden="true"></span>
-  <span class="now"><small id="nowS">Lado A</small><b id="nowB">Primeiro Ato</b></span>
+  <span class="now"><small id="nowS">Os Bárbaros</small><b id="nowB">Primeiro Ato</b></span>
 </button>
 
 <header class="hero" id="topo">
@@ -424,29 +419,15 @@ I.addEventListener('click',finish);I.addEventListener('keydown',function(e){if(e
     <div class="kicker">ESPETÁCULO DE FINAL DE ANO</div>
     <button class="poster" id="poster" type="button" aria-label="Arte do espetáculo Os Bárbaros. Toque para jogar confete"><span class="tape" aria-hidden="true"></span><img src="img/capa-stories.jpg" alt="OS BÁRBAROS – arte do espetáculo da Baillart Academia" width="1080" height="1914" fetchpriority="high"><span class="tape b" aria-hidden="true"></span><span class="tape c" aria-hidden="true"></span></button>
     <p class="slip paper">Uma viagem pela história, pela arte, pela liberdade criativa e pelas emoções de quatro artistas que marcaram a cultura brasileira.<span class="where">TEATRO RIOMAR FORTALEZA</span></p>
-    <a class="down" href="#buscar" aria-label="Descer para o programa"><svg class="rec" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1b1416" stroke="#f1dfbd" stroke-opacity=".4"/><circle cx="24" cy="24" r="16" fill="none" stroke="#3a3032"/><circle cx="24" cy="24" r="12" fill="none" stroke="#3a3032"/><circle cx="24" cy="24" r="7" fill="#ffc20e"/><circle cx="24" cy="24" r="1.6" fill="#1b1416"/><path d="M30 10a16 16 0 0 1 8 8" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/></svg>role para começar</a>
+    <a class="down" href="#ato1" aria-label="Descer para o programa"><svg class="rec" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1b1416" stroke="#f1dfbd" stroke-opacity=".4"/><circle cx="24" cy="24" r="17" fill="none" stroke="#3a3032"/><circle cx="24" cy="24" r="13.5" fill="none" stroke="#3a3032"/><circle cx="24" cy="24" r="10" fill="#ffc20e"/><path d="M30 9a16 16 0 0 1 9 9" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/></svg><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="#1b1416" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></a>
   </div>
 </header>
 
 <main>
   <div class="ticks" aria-hidden="true"></div>
-  <section class="wrap" id="buscar">
-    <div class="finder paper rv">
-      <span class="tape" aria-hidden="true"></span>
-      <label for="q">Quem você veio aplaudir?</label>
-      <small>Digite um nome e veja em quais faixas a pessoa dança.</small>
-      <div class="search">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Nome do bailarino ou bailarina" autocomplete="off" enterkeyhint="search">
-      </div>
-      <div class="tools"><button class="pill" id="favBtn" type="button" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg>Minha seleção <span class="ct" id="favCt">0</span></button></div>
-      <div class="found" id="found" role="status"></div>
-    </div>
-  </section>
 
   <section class="band" id="ato1" data-img="ato1" data-bg>
     <div class="wrap">
-      <div class="side rv"><span>LADO<b>A</b></span></div>
       <h2 class="act-t rv" id="a1t"></h2>
       <div class="act-sub rv" id="a1s"></div>
       <div class="faces" id="faces" aria-hidden="true"><i class="sh"></i><i></i></div>
@@ -458,19 +439,17 @@ I.addEventListener('click',finish);I.addEventListener('keydown',function(e){if(e
   <section class="band" id="intervalo" data-img="int" data-bg>
     <div class="wrap">
       <div class="flipzone">
-        <button class="lp" id="lp" type="button" aria-label="Virar o disco">
-          <span class="face"><span class="disc"><span class="label"><img src="img/marca-barbaros.png" alt="" width="615" height="195"><b>LADO A</b><i></i></span></span></span>
-          <span class="face bk"><span class="disc"><span class="label"><img src="img/marca-barbaros.png" alt="" width="615" height="195"><b>LADO B</b><i></i></span></span></span>
-        </button>
+        <div class="lp" id="lp" aria-hidden="true">
+          <span class="face"><span class="disc"><span class="label"><img src="img/marca-barbaros.png" alt="" width="615" height="195"><b>1º ATO</b><i></i></span></span></span>
+          <span class="face bk"><span class="disc"><span class="label"><img src="img/marca-barbaros.png" alt="" width="615" height="195"><b>2º ATO</b><i></i></span></span></span>
+        </div>
       </div>
-      <p class="flip-cap" id="flipCap">Fim do Lado A.<br>Vire o disco para o Segundo Ato.</p>
-      <button class="btn flip-btn" id="flipBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg>Virar o disco</button>
+      <p class="flip-cap" id="flipCap">Fim do Primeiro Ato.</p>
     </div>
   </section>
 
   <section class="band" id="ato2">
     <div class="wrap">
-      <div class="side b rv"><span>LADO<b>B</b></span></div>
       <h2 class="act-t rv" id="a2t"></h2>
       <div class="fitas" id="fitas" aria-hidden="true"></div>
       <div class="release paper rv" id="a2r"><span class="tape" aria-hidden="true"></span></div>
@@ -491,9 +470,7 @@ I.addEventListener('click',finish);I.addEventListener('keydown',function(e){if(e
     <img class="marca rv" src="img/marca-barbaros.png" alt="OS BÁRBAROS" width="615" height="195" loading="lazy">
     <img class="bai rv" src="img/baillart-escuro.png" alt="Baillart Academia" width="653" height="382" loading="lazy">
     <div class="acts">
-      <button class="btn" id="clap" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21 9 4l11 11zM9 4l2 6M14 9l-4 1M15 2v2M20 6l-2 1M21 11h-2"/></svg>Jogar confete no palco</button>
       <a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#1b1416" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.9L0 24l6.3-1.6A11.8 11.8 0 0 0 23.8 12c0-3.2-1.2-6.1-3.4-8.4z"/></svg>Compartilhe no WhatsApp</a>
-      <span class="say" id="say" role="status"></span>
     </div>
     <a class="ig" href="https://www.instagram.com/baillartacademia.ba/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg>@baillartacademia.ba</a>
     <div class="tick-row" aria-hidden="true"></div>
@@ -530,7 +507,7 @@ const TRACKS = [];
 DATA.ato1.moms.forEach((m, mi) => m.items.forEach(it => TRACKS.push({ side:'A', k:KEYS1[mi], mom:m, ...it })));
 DATA.ato2.moms.forEach((m, mi) => m.items.forEach(it => TRACKS.push({ side:'B', k:KEYS2[mi], mom:m, ...it })));
 let ca = 0, cb = 0;
-TRACKS.forEach(t => { t.id = t.side === 'A' ? 'A' + (++ca) : 'B' + (++cb); t.plain = fold([t.t || '', t.m, t.c || '', ...t.cast].join(' ')); });
+TRACKS.forEach((t, i) => { t.n = String(i + 1).padStart(2, '0'); t.id = 'f' + t.n; t.plain = fold([t.t || '', t.m, t.c || '', ...t.cast].join(' ')); });
 
 /* ---------- textos fixos ---------- */
 $('#a1t').textContent = DATA.ato1.t;
@@ -542,8 +519,8 @@ $('#credits').insertAdjacentHTML('beforeend', DATA.ficha.map(f => `<li><b>${esc(
 
 /* ---------- favoritos ---------- */
 let favs = new Set();
-try { favs = new Set(JSON.parse(localStorage.getItem('barbaros-favs') || '[]')); } catch (e) {}
-const saveFavs = () => { try { localStorage.setItem('barbaros-favs', JSON.stringify([...favs])); } catch (e) {} $('#favCt').textContent = favs.size; };
+try { favs = new Set(JSON.parse(localStorage.getItem('barbaros-faixas') || '[]')); } catch (e) {}
+const saveFavs = () => { try { localStorage.setItem('barbaros-faixas', JSON.stringify([...favs])); } catch (e) {} };
 saveFavs();
 
 /* ---------- render ---------- */
@@ -562,7 +539,7 @@ function card(t, q, open) {
   const head = (t.t ? `<h4>${hl(t.t, q)}</h4>` : '') + `<p class="song">${note}<span class="sr">Música:</span><em>${hl(t.m, q)}</em></p>`;
   const censor = t.k === 'sombras' ? `<div class="bars" aria-hidden="true"><i style="--r:-1.5deg;--dl:0s">CENSURADO · CENSURADO · CENSURADO</i><i style="--r:1deg;--dl:.12s">CENSURADO · CENSURADO · CENSURADO</i><i style="--r:-.5deg;--dl:.24s">CENSURADO · CENSURADO · CENSURADO</i></div>` : '';
   return `<article class="tk paper ${t.t ? '' : 'b2'} ${q || open ? 'vis free' : 'rv'}" id="${t.id}" data-k="${t.k}">
-    <div class="tk-top"><span class="no"><i aria-hidden="true"></i>FAIXA ${t.id}</span><button class="fav" type="button" data-fav="${t.id}" aria-pressed="${favs.has(t.id)}" aria-label="Guardar ${esc(label)} na minha seleção">${heart}</button></div>
+    <div class="tk-top"><span class="no"><i aria-hidden="true"></i>FAIXA ${t.n}</span><button class="fav" type="button" data-fav="${t.id}" aria-pressed="${favs.has(t.id)}" aria-label="Guardar ${esc(label)} na minha seleção">${heart}</button></div>
     ${t.k === 'sombras' ? '<span class="stamp" aria-hidden="true">LIBERADO</span>' : ''}
     ${head}
     ${t.c ? `<p class="coreo"><b>Coreografia</b>${hl(t.c, q)}</p>` : ''}
@@ -588,20 +565,15 @@ function render() {
     }).join('');
   });
   const any = q || onlyFav;
-  if (any && !hits.length) $('#lado-a').innerHTML = `<p class="empty">${onlyFav && !q ? 'Toque no coração das faixas para montar sua seleção.' : 'Nenhuma faixa com esse nome. Confira a grafia.'}</p>`;
-  $('#found').innerHTML = q && hits.length ? `${hits.length === 1 ? 'Aparece em 1 faixa' : `Aparece em ${hits.length} faixas`}. Toque para ir:<div class="chips">${hits.map(id => `<a href="#${id}" data-go="${id}" class="${id[0] === 'B' ? 'lb' : ''}">${id}</a>`).join('')}</div>` : '';
+  if (any && !hits.length) $('#lado-a').innerHTML = '<p class="empty">Toque no coração das faixas para montar sua seleção.</p>';
   $$('#lado-a .rv, #lado-b .rv').forEach(el => io.observe(el));
   onScroll();
 }
-let tq;
-$('#q').addEventListener('input', e => { clearTimeout(tq); tq = setTimeout(() => { const v = fold(e.target.value.trim()); query = v.length >= 2 ? v : ''; render(); }, 160); });
-$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
-$('#favBtn').addEventListener('click', e => { onlyFav = !onlyFav; e.currentTarget.setAttribute('aria-pressed', onlyFav); render(); if (onlyFav) $('#lado-a').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
 document.addEventListener('click', e => {
   const f = e.target.closest('[data-fav]');
   if (f) { const id = f.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id); f.setAttribute('aria-pressed', favs.has(id)); saveFavs();
     if (favs.has(id)) { const r = f.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 14); }
-    if (onlyFav && !favs.has(id)) render(); return; }
+    return; }
   const a = e.target.closest('[data-go]'); if (!a) return;
   e.preventDefault();
   const t = document.getElementById(a.dataset.go); if (!t) return;
@@ -669,10 +641,9 @@ $('#fitas').addEventListener('pointerdown', e => { const f = e.target.closest('.
 /* ---------- virar o disco ---------- */
 const lp = $('#lp'), cap = $('#flipCap');
 let manual = null, shownB = null;
-const caption = b => { if (b === shownB) return; shownB = b; cap.innerHTML = b ? 'Lado B.<br>Começa o Segundo Ato.' : 'Fim do Lado A.<br>Vire o disco para o Segundo Ato.'; };
+const caption = b => { if (b === shownB) return; shownB = b; cap.textContent = b ? 'Começa o Segundo Ato.' : 'Fim do Primeiro Ato.'; };
 const flipIt = () => { manual = !(shownB); lp.style.transition = ''; lp.style.transform = `rotateY(${manual ? 180 : 0}deg)`; caption(manual);
   if (manual) { const r = lp.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 30); } };
-lp.addEventListener('click', flipIt); $('#flipBtn').addEventListener('click', flipIt);
 new IntersectionObserver(([e]) => { $('#intervalo').classList.toggle('on', e.isIntersecting); if (!e.isIntersecting) manual = null; }, { threshold: 0 }).observe($('#intervalo'));
 /* o disco vira sozinho conforme a rolagem passa pela transição */
 function flipByScroll() {
@@ -692,9 +663,9 @@ function flipByScroll() {
 
 /* ---------- menu ---------- */
 const jar = $('#mbtn'), menu = $('#menu');
-const MI = [['g','Programa'],['topo','Capa','#ffc20e'],['buscar','Procurar um nome','#0a93d8'],
-  ['g','Lado A · ' + DATA.ato1.t],['ato1',DATA.ato1.t,'#ff6b0a'],...DATA.ato1.moms.map((m, i) => ['m-' + KEYS1[i], m.t, MOODS[KEYS1[i]].acc]),
-  ['g','Lado B · ' + DATA.ato2.t],['intervalo','Virar o disco','#ef4f9a'],['ato2',DATA.ato2.t,'#ef4f9a'],...DATA.ato2.moms.map((m, i) => ['m-' + KEYS2[i], m.t, MOODS[KEYS2[i]].acc]),
+const MI = [['g','Programa'],['topo','Capa','#ffc20e'],
+  ['g',DATA.ato1.t],['ato1',DATA.ato1.t,'#ff6b0a'],...DATA.ato1.moms.map((m, i) => ['m-' + KEYS1[i], m.t, MOODS[KEYS1[i]].acc]),
+  ['g',DATA.ato2.t],['ato2',DATA.ato2.t,'#ef4f9a'],...DATA.ato2.moms.map((m, i) => ['m-' + KEYS2[i], m.t, MOODS[KEYS2[i]].acc]),
   ['g','Final'],['ficha','Ficha técnica','#0b7f66'],['aplauso','Aplausos','#ffc20e']];
 let mi = 0;
 menu.innerHTML = MI.map(([id, t, c]) => id === 'g' ? `<div class="grp">${esc(t)}</div>` : `<a href="#${id}" data-sec="${id}" style="--i:${mi++};--c:${c}"><i></i>${esc(t)}</a>`).join('');
@@ -709,13 +680,12 @@ $('#player').addEventListener('click', () => setMenu(true));
 $('#veil').addEventListener('click', () => setMenu(false));
 addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen) { setMenu(false); jar.focus(); } });
 menu.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); setMenu(false);
-  let t = document.getElementById(a.dataset.sec);
-  if (!t && a.dataset.sec.startsWith('m-')) { $('#q').value = ''; query = ''; onlyFav = false; $('#favBtn').setAttribute('aria-pressed', 'false'); render(); t = document.getElementById(a.dataset.sec); }
-  setTimeout(() => { t && t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); if (a.dataset.sec === 'buscar') setTimeout(() => $('#q').focus({ preventScroll: true }), 700); }, 120); });
+  const t = document.getElementById(a.dataset.sec);
+  setTimeout(() => { t && t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }, 120); });
 
 /* ---------- rolagem: vitrola, cor do momento ---------- */
 const player = $('#player'), vinyl = $('#vinyl'), nowS = $('#nowS'), nowB = $('#nowB');
-const SECS = ['topo','buscar','ato1','intervalo','ato2','ficha','aplauso'];
+const SECS = ['topo','ato1','intervalo','ato2','ficha','aplauso'];
 let ticking = false, lastKey = '';
 function onScroll() {
   if (ticking) return; ticking = true;
@@ -725,7 +695,7 @@ function onScroll() {
     if (!reduce) vinyl.style.transform = `rotate(${(scrollY * .35) % 360}deg)`;
     flipByScroll();
     if (!reduce) for (const d of $$('.deco')) { const p = d.offsetParent; if (!p) continue; const top = p.getBoundingClientRect().top + d.offsetTop, h = d.offsetHeight; if (top + h < -300 || top > innerHeight + 300) continue; const k = top + h / 2 - innerHeight / 2; d.style.transform = `translate3d(0,${(k * -(+d.dataset.sp || .1)).toFixed(1)}px,0) rotate(${(k * .008).toFixed(2)}deg)`; }
-    { const r = $('#intervalo').getBoundingClientRect(); const d = Math.min(1, Math.max(0, (innerHeight * .75 - r.top) / (r.height * .9))); root.style.setProperty('--day', d.toFixed(3)); }
+    { const r = $('#ato2').getBoundingClientRect(); const d = Math.min(1, Math.max(0, (innerHeight * 1.05 - r.top) / (innerHeight * .7))); root.style.setProperty('--day', d.toFixed(3)); }
     let tk = null; for (const el of $$('.tk')) { if (el.getBoundingClientRect().top < mid) tk = el; else break; }
     const a1 = $('#ato1').getBoundingClientRect().top, ap = $('#aplauso').getBoundingClientRect().top, b2 = $('#ato2').getBoundingClientRect().top, iv = $('#intervalo').getBoundingClientRect().top;
     const inProg = a1 < mid && ap > mid;
@@ -734,9 +704,9 @@ function onScroll() {
     if (tk && inProg) {
       const t = TRACKS.find(x => x.id === tk.id);
       const before = t.side === 'B' ? b2 < mid : iv > mid;
-      if (before) { key = t.k; acc = MOODS[key].acc; nowS.textContent = (t.side === 'A' ? 'Lado A' : 'Lado B') + ' · ' + t.mom.t; nowB.textContent = t.id + ' · ' + (t.t || t.m); }
+      if (before) { key = t.k; acc = MOODS[key].acc; nowS.textContent = (t.side === 'A' ? DATA.ato1.t : DATA.ato2.t) + ' · ' + t.mom.t; nowB.textContent = t.n + ' · ' + (t.t || t.m); }
     }
-    if (!key && inProg) { const B = b2 < mid || (iv < mid); acc = B ? '#ef4f9a' : '#ff6b0a'; nowS.textContent = B ? 'Lado B' : 'Lado A'; nowB.textContent = B ? DATA.ato2.t : DATA.ato1.t; }
+    if (!key && inProg) { const B = b2 < mid || (iv < mid); acc = B ? '#ef4f9a' : '#ff6b0a'; nowS.textContent = 'Os Bárbaros'; nowB.textContent = B ? DATA.ato2.t : DATA.ato1.t; }
     if (acc !== lastKey) { root.style.setProperty('--acc', acc); lastKey = acc; }
     current = (tk && key) ? 'm-' + key : (SECS.filter(id => { const el = document.getElementById(id); return el && el.getBoundingClientRect().top < mid; }).pop() || 'topo');
   });
@@ -745,13 +715,6 @@ addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 
 /* ---------- aplauso e compartilhar ---------- */
-let claps = 0;
-$('#clap').addEventListener('click', e => {
-  claps++; const r = e.currentTarget.getBoundingClientRect();
-  burst(r.left + r.width / 2, r.top, 40); rain(small ? 26 : 44);
-  if (navigator.vibrate) navigator.vibrate(12);
-  $('#say').textContent = claps === 1 ? 'Bravo! Confete para o elenco.' : `Bravo! ${claps} chuvas de confete para o elenco.`;
-});
 const site = (document.querySelector('link[rel=canonical]') || {}).href || location.href.split('#')[0];
 $('#wa').href = 'https://wa.me/?text=' + encodeURIComponent('Programa do espetáculo Os Bárbaros, da Baillart: ' + site);
 
