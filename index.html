@@ -364,13 +364,14 @@ mark{background:var(--y);color:var(--ink);border-radius:3px;padding:0 2px;font-w
 .btn.pdf{background:var(--paper);font-size:14.5px;min-height:46px;padding:10px 18px}
 .veil{position:fixed;inset:0;z-index:58;background:rgba(18,13,14,.86);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s}
 .open .veil{opacity:1;pointer-events:auto}
-.menu{position:fixed;z-index:59;left:max(14px,env(safe-area-inset-left));right:14px;top:calc(max(14px,env(safe-area-inset-top)) + 62px);bottom:14px;overflow:auto;display:grid;align-content:start;gap:7px;justify-items:start;pointer-events:none;padding-bottom:20px}
+.menu{position:fixed;z-index:59;left:max(14px,env(safe-area-inset-left));right:14px;top:calc(max(14px,env(safe-area-inset-top)) + 62px);bottom:14px;overflow:hidden;visibility:hidden;transition:visibility 0s .45s;display:grid;align-content:start;gap:7px;justify-items:start;pointer-events:none;padding-bottom:20px;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
 .menu .grp{font:12px/1 var(--type);letter-spacing:3px;color:var(--y);margin:10px 0 2px;opacity:0;transition:opacity .3s}
 .menu a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 15.5px var(--text);color:var(--ink);background:var(--paper);padding:9px 16px 9px 10px;border-radius:8px;min-height:44px;box-shadow:3px 3px 0 rgba(0,0,0,.5);opacity:0;transform:translateX(-30px) rotate(-3deg);transition:opacity .3s,transform .45s var(--ease);transition-delay:calc(var(--i) * 28ms)}
 .menu a i{width:14px;height:14px;border-radius:50%;background:var(--c,var(--o));box-shadow:0 0 0 2px var(--ink);flex:none}
 .menu a.here{background:var(--y)}
 .menu a em{font-style:normal}
-.open .menu{pointer-events:auto}
+.open .menu{pointer-events:auto;overflow-y:auto;visibility:visible;transition:none}
 .open .menu a,.open .menu .grp{opacity:1;transform:none}
 
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s var(--ease)}
